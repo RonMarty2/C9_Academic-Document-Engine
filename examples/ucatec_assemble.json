@@ -1,0 +1,54 @@
+{
+  "university_profile": "UCATEC",
+  "document_type": "tesis",
+  "title": "Adopcion de herramientas digitales en procesos academicos",
+  "normalize_tone": true,
+  "include_generated_indexes": true,
+  "sources": [
+    {
+      "id": "garcia2023",
+      "type": "article",
+      "authors": ["Maria Garcia"],
+      "year": "2023",
+      "title": "Transformacion digital en universidades latinoamericanas",
+      "journal": "Revista de Educacion Superior",
+      "volume": "12",
+      "issue": "2",
+      "pages": "45-63",
+      "doi": "10.1234/res.2023.12.2"
+    }
+  ],
+  "sections": [
+    {
+      "id": "portada",
+      "title": "Portada",
+      "content": "Datos institucionales aprobados para portada.",
+      "status": "approved",
+      "source_brain": "institutional-profile-brain",
+      "evidence_refs": ["acta-ucatec-001"]
+    },
+    {
+      "id": "introduccion",
+      "title": "Introduccion",
+      "content": "Yo considero que la adopcion digital exige criterios verificables [@garcia2023]. La Tabla contexto-digital resume los elementos observados.",
+      "status": "approved",
+      "source_brain": "research-brain",
+      "evidence_refs": ["garcia2023"],
+      "assets": [
+        {
+          "id": "contexto-digital",
+          "kind": "table",
+          "caption": "Contexto digital institucional"
+        }
+      ]
+    },
+    {
+      "id": "borrador-metodo",
+      "title": "Metodologia",
+      "content": "Texto aun no aprobado.",
+      "status": "draft",
+      "source_brain": "methodology-brain"
+    }
+  ]
+}
+

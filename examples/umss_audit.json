@@ -1,0 +1,46 @@
+{
+  "university_profile": "UMSS",
+  "document_type": "tesis",
+  "title": "Evaluacion de prefactibilidad para un centro de servicios academicos",
+  "sources": [
+    {
+      "id": "lopez2022",
+      "type": "book",
+      "authors": ["Carlos Lopez"],
+      "year": "2022",
+      "title": "Metodologia de investigacion aplicada",
+      "publisher": "Editorial Universitaria"
+    }
+  ],
+  "sections": [
+    {
+      "id": "portada",
+      "title": "Portada",
+      "content": "Datos de portada aprobados.",
+      "status": "approved",
+      "evidence_refs": ["formato-umss-2026"]
+    },
+    {
+      "id": "resumen",
+      "title": "Resumen",
+      "content": "El resumen sintetiza el alcance del estudio sin agregar resultados no validados.",
+      "status": "approved",
+      "evidence_refs": ["matriz-resultados-01"]
+    },
+    {
+      "id": "introduccion",
+      "title": "Introduccion",
+      "content": "La introduccion usa antecedentes registrados [@lopez2022] y una cita pendiente [@sin_fuente].",
+      "status": "approved",
+      "evidence_refs": ["lopez2022"]
+    },
+    {
+      "id": "metodo",
+      "title": "Diseno metodologico",
+      "content": "",
+      "status": "approved",
+      "evidence_refs": []
+    }
+  ]
+}
+

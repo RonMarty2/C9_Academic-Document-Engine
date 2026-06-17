@@ -1,0 +1,16 @@
+{
+  "title": "Proyecto de grado para optimizacion de servicios academicos",
+  "university_profile": "UNIFRANZ",
+  "markdown": "# Diagnostico\n\nLa fase diagnostica se basa en evidencia declarada [@rojas2024].\n\n# Propuesta de solucion\n\nLa propuesta consolida secciones aprobadas y mantiene trazabilidad editorial.\n",
+  "sources": [
+    {
+      "id": "rojas2024",
+      "type": "report",
+      "authors": ["Ana Rojas"],
+      "year": "2024",
+      "title": "Diagnostico de servicios academicos digitales",
+      "institution": "UNIFRANZ"
+    }
+  ]
+}
+

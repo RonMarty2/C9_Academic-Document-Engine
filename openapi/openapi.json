@@ -1,0 +1,1304 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "academic-document-engine",
+    "description": "Servicio headless para ensamblaje, validacion, normalizacion editorial, bibliografia APA 7, conversion LaTeX y paquetes Overleaf.",
+    "version": "0.1.0"
+  },
+  "paths": {
+    "/health": {
+      "get": {
+        "summary": "Health",
+        "operationId": "health_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": {
+                    "type": "string"
+                  },
+                  "type": "object",
+                  "title": "Response Health Health Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/document/assemble": {
+      "post": {
+        "summary": "Post Assemble",
+        "operationId": "post_assemble_v1_document_assemble_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AssembleRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AssemblyResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/document/validate-structure": {
+      "post": {
+        "summary": "Post Validate Structure",
+        "operationId": "post_validate_structure_v1_document_validate_structure_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ValidateStructureRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/document/citations": {
+      "post": {
+        "summary": "Post Citations",
+        "operationId": "post_citations_v1_document_citations_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CitationsRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CitationsResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/document/references": {
+      "post": {
+        "summary": "Post References",
+        "operationId": "post_references_v1_document_references_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReferencesRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReferencesResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/document/to-latex": {
+      "post": {
+        "summary": "Post To Latex",
+        "operationId": "post_to_latex_v1_document_to_latex_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ToLatexRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LatexResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/document/overleaf-package": {
+      "post": {
+        "summary": "Post Overleaf Package",
+        "operationId": "post_overleaf_package_v1_document_overleaf_package_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OverleafPackageRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OverleafPackageResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/document/audit": {
+      "post": {
+        "summary": "Post Audit",
+        "operationId": "post_audit_v1_document_audit_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AuditRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuditResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "AssembleRequest": {
+        "properties": {
+          "university_profile": {
+            "type": "string",
+            "title": "University Profile"
+          },
+          "document_type": {
+            "type": "string",
+            "enum": [
+              "monografia",
+              "tesis",
+              "proyecto_de_grado",
+              "plan_de_negocio",
+              "factibilidad",
+              "prefactibilidad"
+            ],
+            "title": "Document Type"
+          },
+          "title": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Title"
+          },
+          "sections": {
+            "items": {
+              "$ref": "#/components/schemas/SectionInput"
+            },
+            "type": "array",
+            "title": "Sections"
+          },
+          "sources": {
+            "items": {
+              "$ref": "#/components/schemas/CitationSource"
+            },
+            "type": "array",
+            "title": "Sources"
+          },
+          "normalize_tone": {
+            "type": "boolean",
+            "title": "Normalize Tone",
+            "default": true
+          },
+          "include_generated_indexes": {
+            "type": "boolean",
+            "title": "Include Generated Indexes",
+            "default": true
+          }
+        },
+        "type": "object",
+        "required": [
+          "university_profile",
+          "document_type"
+        ],
+        "title": "AssembleRequest"
+      },
+      "AssemblyResponse": {
+        "properties": {
+          "document_markdown": {
+            "type": "string",
+            "title": "Document Markdown"
+          },
+          "included_sections": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Included Sections"
+          },
+          "trace": {
+            "items": {
+              "$ref": "#/components/schemas/EditorialTraceItem"
+            },
+            "type": "array",
+            "title": "Trace"
+          }
+        },
+        "type": "object",
+        "required": [
+          "document_markdown",
+          "included_sections",
+          "trace"
+        ],
+        "title": "AssemblyResponse"
+      },
+      "AssetKind": {
+        "type": "string",
+        "enum": [
+          "table",
+          "figure",
+          "chart"
+        ],
+        "title": "AssetKind"
+      },
+      "AuditRequest": {
+        "properties": {
+          "university_profile": {
+            "type": "string",
+            "title": "University Profile"
+          },
+          "document_type": {
+            "type": "string",
+            "enum": [
+              "monografia",
+              "tesis",
+              "proyecto_de_grado",
+              "plan_de_negocio",
+              "factibilidad",
+              "prefactibilidad"
+            ],
+            "title": "Document Type"
+          },
+          "title": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Title"
+          },
+          "sections": {
+            "items": {
+              "$ref": "#/components/schemas/SectionInput"
+            },
+            "type": "array",
+            "title": "Sections"
+          },
+          "sources": {
+            "items": {
+              "$ref": "#/components/schemas/CitationSource"
+            },
+            "type": "array",
+            "title": "Sources"
+          }
+        },
+        "type": "object",
+        "required": [
+          "university_profile",
+          "document_type"
+        ],
+        "title": "AuditRequest"
+      },
+      "AuditResponse": {
+        "properties": {
+          "ok": {
+            "type": "boolean",
+            "title": "Ok"
+          },
+          "summary": {
+            "$ref": "#/components/schemas/AuditSummary"
+          },
+          "trace": {
+            "items": {
+              "$ref": "#/components/schemas/EditorialTraceItem"
+            },
+            "type": "array",
+            "title": "Trace"
+          }
+        },
+        "type": "object",
+        "required": [
+          "ok",
+          "summary",
+          "trace"
+        ],
+        "title": "AuditResponse"
+      },
+      "AuditSummary": {
+        "properties": {
+          "errors": {
+            "type": "integer",
+            "title": "Errors"
+          },
+          "warnings": {
+            "type": "integer",
+            "title": "Warnings"
+          },
+          "infos": {
+            "type": "integer",
+            "title": "Infos"
+          },
+          "approved_sections": {
+            "type": "integer",
+            "title": "Approved Sections"
+          },
+          "skipped_sections": {
+            "type": "integer",
+            "title": "Skipped Sections"
+          },
+          "unresolved_citations": {
+            "type": "integer",
+            "title": "Unresolved Citations"
+          },
+          "missing_required_sections": {
+            "type": "integer",
+            "title": "Missing Required Sections"
+          }
+        },
+        "type": "object",
+        "required": [
+          "errors",
+          "warnings",
+          "infos",
+          "approved_sections",
+          "skipped_sections",
+          "unresolved_citations",
+          "missing_required_sections"
+        ],
+        "title": "AuditSummary"
+      },
+      "CitationMention": {
+        "properties": {
+          "key": {
+            "type": "string",
+            "title": "Key"
+          },
+          "source_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source Id"
+          },
+          "locator": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Locator"
+          },
+          "raw": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Raw"
+          }
+        },
+        "type": "object",
+        "required": [
+          "key"
+        ],
+        "title": "CitationMention"
+      },
+      "CitationRecord": {
+        "properties": {
+          "key": {
+            "type": "string",
+            "title": "Key"
+          },
+          "source_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source Id"
+          },
+          "occurrences": {
+            "type": "integer",
+            "title": "Occurrences"
+          },
+          "locators": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Locators"
+          },
+          "section_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Section Ids"
+          }
+        },
+        "type": "object",
+        "required": [
+          "key",
+          "occurrences"
+        ],
+        "title": "CitationRecord"
+      },
+      "CitationSource": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "type": {
+            "$ref": "#/components/schemas/SourceType",
+            "default": "other"
+          },
+          "authors": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Authors"
+          },
+          "year": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Year"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "publisher": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Publisher"
+          },
+          "journal": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Journal"
+          },
+          "volume": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Volume"
+          },
+          "issue": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Issue"
+          },
+          "pages": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Pages"
+          },
+          "doi": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Doi"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Url"
+          },
+          "institution": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Institution"
+          },
+          "accessed_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Accessed At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "title"
+        ],
+        "title": "CitationSource"
+      },
+      "CitationsRequest": {
+        "properties": {
+          "sections": {
+            "items": {
+              "$ref": "#/components/schemas/SectionInput"
+            },
+            "type": "array",
+            "title": "Sections"
+          },
+          "sources": {
+            "items": {
+              "$ref": "#/components/schemas/CitationSource"
+            },
+            "type": "array",
+            "title": "Sources"
+          }
+        },
+        "type": "object",
+        "title": "CitationsRequest"
+      },
+      "CitationsResponse": {
+        "properties": {
+          "citations": {
+            "items": {
+              "$ref": "#/components/schemas/CitationRecord"
+            },
+            "type": "array",
+            "title": "Citations"
+          },
+          "unresolved_citations": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Unresolved Citations"
+          },
+          "trace": {
+            "items": {
+              "$ref": "#/components/schemas/EditorialTraceItem"
+            },
+            "type": "array",
+            "title": "Trace"
+          }
+        },
+        "type": "object",
+        "required": [
+          "citations",
+          "unresolved_citations",
+          "trace"
+        ],
+        "title": "CitationsResponse"
+      },
+      "DocumentAsset": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "kind": {
+            "$ref": "#/components/schemas/AssetKind"
+          },
+          "caption": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Caption"
+          },
+          "label": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Label"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "kind"
+        ],
+        "title": "DocumentAsset"
+      },
+      "DocumentStatus": {
+        "type": "string",
+        "enum": [
+          "draft",
+          "pending",
+          "approved",
+          "rejected"
+        ],
+        "title": "DocumentStatus"
+      },
+      "EditorialTraceItem": {
+        "properties": {
+          "code": {
+            "type": "string",
+            "title": "Code"
+          },
+          "severity": {
+            "$ref": "#/components/schemas/TraceSeverity"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message"
+          },
+          "section_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Section Id"
+          },
+          "detail": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "required": [
+          "code",
+          "severity",
+          "message"
+        ],
+        "title": "EditorialTraceItem"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "LatexResponse": {
+        "properties": {
+          "latex": {
+            "type": "string",
+            "title": "Latex"
+          },
+          "trace": {
+            "items": {
+              "$ref": "#/components/schemas/EditorialTraceItem"
+            },
+            "type": "array",
+            "title": "Trace"
+          }
+        },
+        "type": "object",
+        "required": [
+          "latex",
+          "trace"
+        ],
+        "title": "LatexResponse"
+      },
+      "OverleafPackageRequest": {
+        "properties": {
+          "markdown": {
+            "type": "string",
+            "title": "Markdown"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "university_profile": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "University Profile"
+          },
+          "sources": {
+            "items": {
+              "$ref": "#/components/schemas/CitationSource"
+            },
+            "type": "array",
+            "title": "Sources"
+          },
+          "bibliography_markdown": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Bibliography Markdown"
+          }
+        },
+        "type": "object",
+        "required": [
+          "markdown",
+          "title"
+        ],
+        "title": "OverleafPackageRequest"
+      },
+      "OverleafPackageResponse": {
+        "properties": {
+          "filename": {
+            "type": "string",
+            "title": "Filename"
+          },
+          "content_base64": {
+            "type": "string",
+            "title": "Content Base64"
+          },
+          "files": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Files"
+          },
+          "trace": {
+            "items": {
+              "$ref": "#/components/schemas/EditorialTraceItem"
+            },
+            "type": "array",
+            "title": "Trace"
+          }
+        },
+        "type": "object",
+        "required": [
+          "filename",
+          "content_base64",
+          "files",
+          "trace"
+        ],
+        "title": "OverleafPackageResponse"
+      },
+      "ReferencesRequest": {
+        "properties": {
+          "sources": {
+            "items": {
+              "$ref": "#/components/schemas/CitationSource"
+            },
+            "type": "array",
+            "title": "Sources"
+          },
+          "style": {
+            "type": "string",
+            "const": "apa7",
+            "title": "Style",
+            "default": "apa7"
+          }
+        },
+        "type": "object",
+        "title": "ReferencesRequest"
+      },
+      "ReferencesResponse": {
+        "properties": {
+          "references_markdown": {
+            "type": "string",
+            "title": "References Markdown"
+          },
+          "references": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "References"
+          },
+          "trace": {
+            "items": {
+              "$ref": "#/components/schemas/EditorialTraceItem"
+            },
+            "type": "array",
+            "title": "Trace"
+          }
+        },
+        "type": "object",
+        "required": [
+          "references_markdown",
+          "references",
+          "trace"
+        ],
+        "title": "ReferencesResponse"
+      },
+      "SectionInput": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "content": {
+            "type": "string",
+            "title": "Content",
+            "default": ""
+          },
+          "status": {
+            "$ref": "#/components/schemas/DocumentStatus",
+            "default": "approved"
+          },
+          "order": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Order"
+          },
+          "level": {
+            "type": "integer",
+            "maximum": 4.0,
+            "minimum": 1.0,
+            "title": "Level",
+            "default": 1
+          },
+          "source_brain": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source Brain"
+          },
+          "evidence_refs": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Evidence Refs"
+          },
+          "citations": {
+            "items": {
+              "$ref": "#/components/schemas/CitationMention"
+            },
+            "type": "array",
+            "title": "Citations"
+          },
+          "assets": {
+            "items": {
+              "$ref": "#/components/schemas/DocumentAsset"
+            },
+            "type": "array",
+            "title": "Assets"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "title"
+        ],
+        "title": "SectionInput"
+      },
+      "SourceType": {
+        "type": "string",
+        "enum": [
+          "book",
+          "article",
+          "web",
+          "thesis",
+          "report",
+          "other"
+        ],
+        "title": "SourceType"
+      },
+      "ToLatexRequest": {
+        "properties": {
+          "markdown": {
+            "type": "string",
+            "title": "Markdown"
+          },
+          "title": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Title"
+          },
+          "university_profile": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "University Profile"
+          }
+        },
+        "type": "object",
+        "required": [
+          "markdown"
+        ],
+        "title": "ToLatexRequest"
+      },
+      "TraceSeverity": {
+        "type": "string",
+        "enum": [
+          "info",
+          "warning",
+          "error"
+        ],
+        "title": "TraceSeverity"
+      },
+      "ValidateStructureRequest": {
+        "properties": {
+          "university_profile": {
+            "type": "string",
+            "title": "University Profile"
+          },
+          "document_type": {
+            "type": "string",
+            "enum": [
+              "monografia",
+              "tesis",
+              "proyecto_de_grado",
+              "plan_de_negocio",
+              "factibilidad",
+              "prefactibilidad"
+            ],
+            "title": "Document Type"
+          },
+          "sections": {
+            "items": {
+              "$ref": "#/components/schemas/SectionInput"
+            },
+            "type": "array",
+            "title": "Sections"
+          }
+        },
+        "type": "object",
+        "required": [
+          "university_profile",
+          "document_type"
+        ],
+        "title": "ValidateStructureRequest"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      },
+      "ValidationResponse": {
+        "properties": {
+          "valid": {
+            "type": "boolean",
+            "title": "Valid"
+          },
+          "profile": {
+            "type": "string",
+            "title": "Profile"
+          },
+          "document_type": {
+            "type": "string",
+            "title": "Document Type"
+          },
+          "required_sections": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Required Sections"
+          },
+          "present_sections": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Present Sections"
+          },
+          "missing_sections": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Missing Sections"
+          },
+          "trace": {
+            "items": {
+              "$ref": "#/components/schemas/EditorialTraceItem"
+            },
+            "type": "array",
+            "title": "Trace"
+          }
+        },
+        "type": "object",
+        "required": [
+          "valid",
+          "profile",
+          "document_type",
+          "required_sections",
+          "present_sections",
+          "missing_sections",
+          "trace"
+        ],
+        "title": "ValidationResponse"
+      }
+    }
+  }
+}
